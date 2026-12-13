@@ -88,7 +88,7 @@ impl Matrix {
 
     pub fn get(&self, i: usize, j: usize) -> f64 {
         assert!(i < self.row && j < self.col, "matrix index out of bounds");
-        self.data[(i * self.col) + j]
+        self.data[i*self.col + j]
     }
 
     /// Sums all rows into one 1 x cols row. Column j of the result is the sum
@@ -135,12 +135,11 @@ impl Matrix {
         let p = other.col;
         let mut c: Vec<f64> = vec![0.0; m * p];
         for i in 0..m {
-            for j in 0..p {
-                let mut sum: f64 = 0.0;
-                for k in 0..n {
-                    sum += self.data[(i * n) + k] * other.data[(k * p) + j];
+            for k in 0..n {
+                let a = self.data[i*n + k];
+                for j in 0..p {
+                    c[i*p + j] += a * other.data[k*p + j];
                 }
-                c[(i * p) + j] = sum;
             }
         }
         Matrix::from_vec(m, p, c)
@@ -150,7 +149,7 @@ impl Matrix {
         let mut data = vec![0.0; self.row * self.col];
         for i in 0..self.row {
             for j in 0..self.col {
-                data[(j * self.row) + i] = self.data[(i * self.col) + j];
+                data[j*self.row + i] = self.data[i*self.col + j];
             }
         }
         Matrix::from_vec(self.col, self.row, data)
@@ -223,13 +222,13 @@ impl Matrix {
             let mut sum: f64 = 0.0;
 
             for j in 0..self.col {
-                data[(i * self.col) + j] = (row[j] - max_val).exp();
-                sum += data[(i * self.col) + j];
+                data[i*self.col + j] = (row[j] - max_val).exp();
+                sum += data[i*self.col + j];
             }
 
             let sum = 1.0 / sum;
             for j in 0..self.col {
-                data[(i * self.col) + j] = data[(i * self.col) + j] * sum;
+                data[i*self.col + j] = data[i*self.col + j] * sum;
             }
         }
         Matrix::from_vec(self.row, self.col, data)
