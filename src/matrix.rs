@@ -136,9 +136,9 @@ impl Matrix {
         let mut c: Vec<f64> = vec![0.0; m * p];
         for i in 0..m {
             for k in 0..n {
-                let a = self.data[i*n + k];
+                let a = self.data[i*n + k];          // A[i][k], fixed while j moves
                 for j in 0..p {
-                    c[i*p + j] += a * other.data[k*p + j];
+                    c[i*p + j] += a * other.data[k*p + j];   // C[i][j] += A[i][k] * B[k][j]
                 }
             }
         }
